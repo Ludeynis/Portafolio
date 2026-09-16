@@ -263,29 +263,29 @@ section{
     content: '';
     position: absolute;
     top: 0;
-    left: 20px;
+    left: 40px;
     width: 2px;
     height: 100%;
     background-color: var(--border-color);
 }
 
-
 .timeline-item{
     position: relative;
-    margin: 3rem;
-    padding-left: 50px;
+    margin: 0 0 3rem 0;
+    padding-left: 80px;
 }
 
-.timeline-item:before{ /* para las bolitas de la linea de tiempo*/
+.timeline-item:before{
     content: '';
     position: absolute;
     top: 5px;
-    left: -36px;
-    width: 20px;
-    height: 20px;
+    left: 31px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background-color: var(--primary-color);
-    z-index: 1; 
+    border: 3px solid var(--dark-bg);
+    z-index: 2;
 }
 
 .timeline-content{
@@ -333,8 +333,9 @@ section{
 
 .projects-container{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 480px));
+    gap: 3rem;
+    justify-content: center;
 }
 
 .project-card{
@@ -353,10 +354,7 @@ section{
 }
 
 .project-img{
-    overflow: hidden; /* hace que la imagenn no se salga del contenedor*/
-}
-
-.project-img{
+    overflow: hidden;
     transition: var(--transition);
     width: 100%;
 }
@@ -391,11 +389,11 @@ section{
     margin-bottom: 1rem;
 }
 
-.project-tech span{ /* esto es lo de las tecnologias que usamos en el proyecto */
+.project-tech span{
     font-size: .8rem;
     padding: .2rem .6rem;
     background-color: var(--darker-bg);
-    border: 20px;
+    border-radius: 20px;
 }
 
 .project-links{
@@ -425,6 +423,22 @@ footer{
     align-items: center;
     max-width: 1400px;
     margin: 0 auto;
+}
+
+.more-projects {
+    text-align: center;
+    margin-top: 48px;
+    color: #a0a0a0;
+}
+
+.more-projects a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    transition: var(--transition);
+}
+
+.more-projects a:hover {
+    color: #5651d8;
 }
 
         /*  ESTILOS RESPONSIVE  */
@@ -487,18 +501,17 @@ footer{
             }
 
             .timeline:before {
-                left: 10px;
+                left: 20px;
             }
 
             .timeline-item {
-                padding-left: 30px;
+                padding-left: 50px;
                 margin-left: 0;
             }
 
             .timeline-item:before {
-                left: 1px;
+                left: 11px;
             }
-            
             .footer-content {
                 flex-direction: column;
                 gap: 1.5rem;
@@ -518,79 +531,6 @@ footer{
     }
 
 
-/* ESTILOS PARA EL FORMULARIO*/
-.contacto-section{
-    max-width: 600px;
-    margin: 6rem auto 3rem;
-    padding: 2rem;
-    background-color: var(--card-bg);
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.formulario-grupo{
-    margin-bottom: 1.5rem;
-}
-
-.contacto-section input, .contacto-section textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    background-color: var(--darker-bg);
-    color: var(--light-text);
-    box-sizing: border-box;
-}
-
-.contacto-formulario label{
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    color: var(--light-text);
-}
-
-.contact-header{
-    position: static;
-    background-color: var(--darker-bg);
-    text-align: center;
-    padding: 2rem 5%;
-    border-bottom: none;
-}
-.contact-header h1{
-    font-size: 2rem;
-    color: var(--light-text);
-    margin: 0;
-}
-
-.contacto-section h2{
-    font-size: 1.8rem;
-    color: var(--primary-color);
-    margin-bottom: 1.5rem;
-    font-weight: 700;
-    text-align: center;
-}
-
-.volver-link{
-    text-align: center;
-    margin-top: 2rem;
-}
-
-.volver-link a{
-    color: var(--gray-text);
-    transition: var(--transition);
-}
-
-.volver-link a:hover{
-    color: var(--primary-color);
-    text-decoration: underline;
-}
-
-.contacto-section .btn{
-    width: 100%;
-    display: block;
-    text-align: center;
-    margin-top: 1.5rem;
-}
 
 /* Language Toggle */
 .language-toggle {
